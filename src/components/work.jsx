@@ -20,7 +20,9 @@ export default function Work() {
     <section id="work" ref={sectionRef} data-reveal-scope>
       <div className="sec-hdr" data-reveal-group data-reveal-stagger="0.08">
         <RevealText as="span" className="sec-eye">Selected Work</RevealText>
-        <RevealText as="span" className="sec-ct">(07)</RevealText>
+        <RevealText as="span" className="sec-ct">
+          ({String(PROJECTS.length).padStart(2, '0')})
+        </RevealText>
       </div>
       <ul className="work-list">
         {PROJECTS.map((p, index) => (

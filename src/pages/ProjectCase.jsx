@@ -3,6 +3,47 @@ import { Link, Navigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { getNextProject, getProjectBySlug } from '../data/project'
 import { useProjectTransition } from '../context/ProjectTransitionContext'
+import Footer from '../components/footer'
+
+const DEVICE_ORDER = { tablet: 0, laptop: 1, mobile: 2 }
+
+function sortScreens(screens = []) {
+  return [...screens].sort(
+    (a, b) => (DEVICE_ORDER[a.device] ?? 0) - (DEVICE_ORDER[b.device] ?? 0)
+  )
+}
+
+function CaseHeroMedia({ hero, name, mediaKey }) {
+  if (hero?.type === 'video') {
+    return (
+      <video
+        key={mediaKey}
+        className="case-hero-media case-hero-media--video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster={hero.poster}
+      >
+        {hero.srcWebm && <source src={hero.srcWebm} type="video/webm" />}
+        <source src={hero.src} type="video/mp4" />
+      </video>
+    )
+  }
+
+  if (hero?.src) {
+    return (
+      <img
+        key={mediaKey}
+        className="case-hero-media case-hero-media--image"
+        src={hero.src}
+        alt={name}
+      />
+    )
+  }
+
+  return <div className="case-hero-media case-hero-media--empty" aria-hidden="true" />
+}
 
 export default function ProjectCase({ slug }) {
   const project = getProjectBySlug(slug)
@@ -16,16 +57,27 @@ export default function ProjectCase({ slug }) {
 
     const ctx = gsap.context(() => {
       gsap.set('[data-case-reveal]', { opacity: 0, y: 32 })
-      gsap.set('.case-hero-media', { scale: 1.08, opacity: 0 })
+      gsap.set('.case-hero-media', { opacity: 0, y: 16 })
+      gsap.set('.case-hero-title', { opacity: 0, y: 28 })
 
       gsap
-        .timeline({ delay: 0.45 })
-        .to('.case-hero-media', {
-          scale: 1,
+        .timeline({ delay: 0.15 })
+        .to('.case-hero-title', {
           opacity: 1,
-          duration: 1,
+          y: 0,
+          duration: 0.85,
           ease: 'power3.out',
         })
+        .to(
+          '.case-hero-media',
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+          },
+          '-=0.55'
+        )
         .to(
           '[data-case-reveal]',
           {
@@ -35,7 +87,7 @@ export default function ProjectCase({ slug }) {
             stagger: 0.08,
             ease: 'power3.out',
           },
-          '-=0.55'
+          '-=0.65'
         )
     }, pageRef)
 
@@ -47,11 +99,6 @@ export default function ProjectCase({ slug }) {
   if (!project.hasCaseStudy) {
     return (
       <div className="case-page case-page--empty">
-        <header className="case-top">
-          <button type="button" className="case-back" onClick={goBack}>
-            ← Back
-          </button>
-        </header>
         <div className="case-empty">
           <p className="case-empty-eye">Case study</p>
           <h1>{project.name}</h1>
@@ -83,14 +130,10 @@ export default function ProjectCase({ slug }) {
       </header>
 
       <section className="case-hero">
-        <div
-          className="case-hero-media"
-          style={{ background: `linear-gradient(160deg, ${project.c1}, ${project.c2})` }}
-          aria-hidden="true"
-        />
-        <h1 className="case-hero-title" data-case-reveal>
-          {project.name}
-        </h1>
+        <h1 className="case-hero-title">{project.name}</h1>
+        <div className="case-hero-media-wrap">
+          <CaseHeroMedia hero={project.hero} name={project.name} mediaKey={slug} />
+        </div>
       </section>
 
       <section className="case-meta" data-case-reveal>
@@ -134,30 +177,47 @@ export default function ProjectCase({ slug }) {
         <p>{project.overview}</p>
       </section>
 
-      <div className="case-blocks">
-        {project.blocks.map((block, index) => (
-          <section
-            key={`${block.type}-${index}`}
-            className={`case-block case-block--${block.type}`}
-            data-case-reveal
-          >
-            {block.type === 'text' && (
-              <>
-                <h2>{block.title}</h2>
-                <p>{block.body}</p>
-              </>
-            )}
-            {block.type === 'image' && (
-              <div
-                className="case-block-media"
-                style={{ background: `linear-gradient(160deg, ${project.c2}, ${project.c1})` }}
-              >
-                <span>{block.label}</span>
-              </div>
-            )}
-          </section>
-        ))}
-      </div>
+      {project.achievements?.length > 0 && (
+        <section className="case-achievements" data-case-reveal>
+          <h2 className="case-achievements-title">Achievements in this project</h2>
+          <ul className="case-achievements-list">
+            {project.achievements.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {project.screens?.length > 0 && (
+        <section className="case-devices" data-case-reveal>
+          <div className="case-devices-head">
+            <p className="case-devices-eye">Responsive</p>
+            <h2 className="case-devices-title">Across every screen</h2>
+          </div>
+          <div className="case-devices-stage">
+            <ul className="case-devices-row">
+              {sortScreens(project.screens).map((screen) => (
+                <li
+                  key={`${slug}-${screen.device}`}
+                  className={`case-device case-device--${screen.device}`}
+                >
+                  <img
+                    src={screen.src}
+                    alt={`${project.name} — ${screen.label}`}
+                    className="case-device-img"
+                    loading="lazy"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ul className="case-devices-legend" aria-label="Device views">
+            {project.screens.map((screen) => (
+              <li key={screen.label}>{screen.label}</li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <footer className="case-next" data-case-reveal>
         <p className="case-next-eye">Next case</p>
@@ -169,6 +229,8 @@ export default function ProjectCase({ slug }) {
           {nextProject.name}
         </Link>
       </footer>
+
+      <Footer />
     </div>
   )
 }

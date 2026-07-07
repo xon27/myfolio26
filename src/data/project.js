@@ -1,133 +1,179 @@
+import abLaptop from '../project/Achivement Board/ab-laptop.png'
+import abTablet from '../project/Achivement Board/ab-tablet.png'
+import abMobile from '../project/Achivement Board/ab-mobile.png'
+import abHover from '../project/Achivement Board/ab.png'
+import abVideo from '../project/Achivement Board/ab-video.mp4'
+
+import fdtLaptop from '../project/Food Tracker/fdt-laptop.png'
+import fdtTablet from '../project/Food Tracker/fdt-tablet.png'
+import fdtMobile from '../project/Food Tracker/fdt-mobile.png'
+import ftHover from '../project/Food Tracker/ft.png'
+import fdtVideo from '../project/Food Tracker/fb-video.mp4'
+
+import misLaptop from '../project/MIS Calendar/mis-laptop.png'
+import misTablet from '../project/MIS Calendar/mis-tablet.png'
+import misMobile from '../project/MIS Calendar/mis-mobile.png'
+import mcHover from '../project/MIS Calendar/mc.png'
+import misVideo from '../project/MIS Calendar/mis-video.mp4'
+import misVideoWebm from '../project/MIS Calendar/mis-video.webm'
+
+import frmwrkLaptop from '../project/Framework/frmwrk-laptop.png'
+import frmwrkTablet from '../project/Framework/frmwrk-tablet.png'
+import frmwrkMobile from '../project/Framework/frmwrk-mobile.png'
+import frameworkHover from '../project/Framework/framework.png'
+import frmwrkVideo from '../project/Framework/frmwk.mp4'
+
+import iwmsLaptop from '../project/IWMS 2.0/iwms-laptop.png'
+import iwmsTablet from '../project/IWMS 2.0/iwms-tablet.png'
+import iwmsMobile from '../project/IWMS 2.0/iwms-mobile.png'
+import iwmsHover from '../project/IWMS 2.0/iwms2.0.png'
+import iwmsVideo from '../project/IWMS 2.0/iwms.mp4'
+
 export const PROJECTS = [
   {
     n: '01',
-    slug: 'viage-casino',
-    name: 'Viage Casino',
-    loc: 'Spain',
-    type: 'Interaction & Development',
+    slug: 'achievement-board',
+    name: 'Achievement Board',
+    loc: 'Philippines',
+    type: 'Design & Development',
     year: '2024',
     c1: '#1C1A28',
     c2: '#0E0C18',
-    client: 'Viage Casino',
+    client: 'Achievement Board',
     credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete'],
     overview:
-      'A high-energy digital experience for a premium casino brand — built to feel cinematic on every scroll, with motion-led storytelling and a performance-first front end.',
-    liveUrl: 'https://example.com',
+      'A gamified achievement tracking platform that helps users visualize progress, unlock milestones, and stay motivated through clean dashboards and responsive layouts across every device.',
+    liveUrl: null,
     hasCaseStudy: true,
-    blocks: [
-      {
-        type: 'text',
-        title: 'The challenge',
-        body:
-          'Translate the atmosphere of a luxury casino floor into a responsive web experience — bold typography, layered motion, and instant feedback without sacrificing load time.',
-      },
-      {
-        type: 'image',
-        label: 'Hero interaction study',
-      },
-      {
-        type: 'text',
-        title: 'The approach',
-        body:
-          'We led with interaction design: scroll-triggered reveals, subtle parallax, and a modular component system so marketing could ship new campaigns without breaking the core experience.',
-      },
+    thumb: abHover,
+    hoverTone: 'dark',
+    hero: { type: 'video', src: abVideo, poster: abLaptop },
+    screens: [
+      { label: 'Desktop', device: 'laptop', src: abLaptop },
+      { label: 'Tablet', device: 'tablet', src: abTablet },
+      { label: 'Mobile', device: 'mobile', src: abMobile },
+    ],
+    achievements: [
+      'Delivered a responsive admin dashboard across desktop, tablet, and mobile.',
+      'Built gamified achievement flows with milestone tracking and live progress stats.',
+      'Designed performance charts for brand results, pass rates, and team activity.',
     ],
   },
   {
     n: '02',
-    slug: 'pam-pam-bali',
-    name: 'Pam Pam Bali',
-    loc: 'Bali, Indonesia',
+    slug: 'food-tracker',
+    name: 'Food Tracker',
+    loc: 'Philippines',
     type: 'Design & Development',
     year: '2024',
     c1: '#1A2820',
     c2: '#0C1812',
-    client: 'Pam Pam Bali',
-    credits: ['Design: Dixon Carnacete'],
-    overview: 'Coming soon.',
+    client: 'Food Tracker',
+    credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete'],
+    overview:
+      'A daily food logging app focused on speed and clarity — log meals in seconds, review macros at a glance, and browse history with a calm, distraction-free interface.',
     liveUrl: null,
-    hasCaseStudy: false,
-    blocks: [],
+    hasCaseStudy: true,
+    thumb: ftHover,
+    hoverTone: 'dark',
+    hero: { type: 'video', src: fdtVideo, poster: fdtLaptop },
+    screens: [
+      { label: 'Desktop', device: 'laptop', src: fdtLaptop },
+      { label: 'Tablet', device: 'tablet', src: fdtTablet },
+      { label: 'Mobile', device: 'mobile', src: fdtMobile },
+    ],
+    achievements: [
+      'Shipped a QR pantry scanning system with fast daily food logging.',
+      'Built analytics for weekly scans, departments, and most-used items.',
+      'Developed a dark, mobile-first interface optimized for quick on-the-go use.',
+    ],
   },
   {
     n: '03',
-    slug: 'reflektor',
-    name: 'Reflektor',
-    loc: 'United Kingdom',
+    slug: 'mis-calendar',
+    name: 'MIS Calendar',
+    loc: 'Philippines',
     type: 'Design & Development',
-    year: '2023',
-    c1: '#281A1A',
-    c2: '#180A0A',
-    client: 'Reflektor',
-    credits: ['Design: Dixon Carnacete'],
-    overview: 'Coming soon.',
+    year: '2024',
+    c1: '#141C28',
+    c2: '#080E18',
+    client: 'MIS Calendar',
+    credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete'],
+    overview:
+      'An internal scheduling tool for managing events, deadlines, and team availability — designed for clarity at a glance with responsive views for desk and field use.',
     liveUrl: null,
-    hasCaseStudy: false,
-    blocks: [],
+    hasCaseStudy: true,
+    thumb: mcHover,
+    hoverTone: 'light',
+    hero: { type: 'video', src: misVideo, srcWebm: misVideoWebm, poster: misLaptop },
+    screens: [
+      { label: 'Desktop', device: 'laptop', src: misLaptop },
+      { label: 'Tablet', device: 'tablet', src: misTablet },
+      { label: 'Mobile', device: 'mobile', src: misMobile },
+    ],
+    achievements: [
+      'Designed a modular calendar for events, maintenance, and team activities.',
+      'Built deployment tracking with brand-level reporting and approval flows.',
+      'Delivered responsive scheduling views for both desk and field use.',
+    ],
   },
   {
     n: '04',
-    slug: 'robuust',
-    name: 'Robuust',
-    loc: 'The Netherlands',
+    slug: 'framework',
+    name: 'Framework',
+    loc: 'Philippines',
     type: 'Design & Development',
-    year: '2023',
-    c1: '#1A1A1A',
-    c2: '#0A0A0A',
-    client: 'Robuust',
-    credits: ['Design: Dixon Carnacete'],
-    overview: 'Coming soon.',
+    year: '2024',
+    c1: '#1E1A28',
+    c2: '#100E18',
+    client: 'Framework',
+    credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete'],
+    overview:
+      'An enterprise administration platform for managing users, roles, permissions, and application settings — with a clear dashboard for monitoring activity, API usage, and security across the organization.',
     liveUrl: null,
-    hasCaseStudy: false,
-    blocks: [],
+    hasCaseStudy: true,
+    thumb: frameworkHover,
+    hoverTone: 'light',
+    hero: { type: 'video', src: frmwrkVideo, poster: frmwrkLaptop },
+    screens: [
+      { label: 'Desktop', device: 'laptop', src: frmwrkLaptop },
+      { label: 'Tablet', device: 'tablet', src: frmwrkTablet },
+      { label: 'Mobile', device: 'mobile', src: frmwrkMobile },
+    ],
+    achievements: [
+      'Built an enterprise admin dashboard for users, roles, and permissions.',
+      'Designed API usage monitoring and recent activity tracking views.',
+      'Delivered responsive layouts for desktop, tablet, and mobile admins.',
+    ],
   },
   {
     n: '05',
-    slug: 'fumi-restaurant',
-    name: 'Fumi Restaurant',
-    loc: 'Hong Kong',
+    slug: 'iwms-2',
+    name: 'IWMS 2.0',
+    loc: 'Philippines',
     type: 'Design & Development',
-    year: '2023',
-    c1: '#281E10',
-    c2: '#180E04',
-    client: 'Fumi Restaurant',
-    credits: ['Design: Dixon Carnacete'],
-    overview: 'Coming soon.',
+    year: '2024',
+    c1: '#141C2A',
+    c2: '#080C14',
+    client: 'IWMS 2.0',
+    credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete'],
+    overview:
+      'A workflow management system for configuring request templates, approval flows, and dynamic forms — built to help teams set up, track, and manage internal processes at scale.',
     liveUrl: null,
-    hasCaseStudy: false,
-    blocks: [],
-  },
-  {
-    n: '06',
-    slug: 'obnl-studio',
-    name: 'OBNL Studio',
-    loc: 'The Netherlands',
-    type: 'Design & Development',
-    year: '2022',
-    c1: '#202028',
-    c2: '#10101A',
-    client: 'OBNL Studio',
-    credits: ['Design: Dixon Carnacete'],
-    overview: 'Coming soon.',
-    liveUrl: null,
-    hasCaseStudy: false,
-    blocks: [],
-  },
-  {
-    n: '07',
-    slug: 'drip-agency',
-    name: 'Drip Agency',
-    loc: 'Australia',
-    type: 'Interaction & Development',
-    year: '2021',
-    c1: '#141C28',
-    c2: '#080E18',
-    client: 'Drip Agency',
-    credits: ['Design: Dixon Carnacete'],
-    overview: 'Coming soon.',
-    liveUrl: null,
-    hasCaseStudy: false,
-    blocks: [],
+    hasCaseStudy: true,
+    thumb: iwmsHover,
+    hoverTone: 'light',
+    hero: { type: 'video', src: iwmsVideo, poster: iwmsLaptop },
+    screens: [
+      { label: 'Desktop', device: 'laptop', src: iwmsLaptop },
+      { label: 'Tablet', device: 'tablet', src: iwmsTablet },
+      { label: 'Mobile', device: 'mobile', src: iwmsMobile },
+    ],
+    achievements: [
+      'Designed workflow configuration with SLA tracking and status management.',
+      'Built request template and dynamic form setup for internal teams.',
+      'Shipped responsive views for approvals, support, and administration.',
+    ],
   },
 ]
 

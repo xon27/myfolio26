@@ -1,8 +1,15 @@
 import { useEffect } from 'react'
 import gsap from 'gsap'
 import { PROJECTS } from '../data/project'
+import { getPreviewTone, preloadPreviewTones } from '../lib/previewTone'
 
-const FRAME_H = 260
+const FRAME_W = 560
+const FRAME_H = 420
+
+function applyViewLabelTone(vlbl, tone) {
+  vlbl.classList.toggle('view-lbl--on-dark', tone === 'dark')
+  vlbl.classList.toggle('view-lbl--on-light', tone === 'light')
+}
 
 export default function ProjectPreview() {
   useEffect(() => {
@@ -15,6 +22,8 @@ export default function ProjectPreview() {
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     if (!canHover) return undefined
 
+    preloadPreviewTones(PROJECTS)
+
     let mx = 0
     let my = 0
     let fx = 0
@@ -23,14 +32,24 @@ export default function ProjectPreview() {
     let ly = 0
     let rafId
     let activeWi = null
+    let activeIndex = -1
 
     const showPreview = (index) => {
+      activeIndex = index
+      const project = PROJECTS[index]
       fstrip.style.transform = `translate3d(0, ${-index * FRAME_H}px, 0)`
+
+      getPreviewTone(project?.thumb, project?.hoverTone).then((tone) => {
+        if (activeIndex !== index) return
+        applyViewLabelTone(vlbl, tone)
+      })
+
       gsap.to(fmod, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' })
       gsap.to(vlbl, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' })
     }
 
     const hidePreview = () => {
+      activeIndex = -1
       gsap.to(fmod, { opacity: 0, scale: 0.9, duration: 0.3, ease: 'power3.in' })
       gsap.to(vlbl, { opacity: 0, scale: 0, duration: 0.28, ease: 'power3.in' })
     }
@@ -43,8 +62,8 @@ export default function ProjectPreview() {
     const lerpModal = () => {
       fx += (mx - fx) * 0.08
       fy += (my - fy) * 0.08
-      fmod.style.left = `${fx - 170}px`
-      fmod.style.top = `${fy - 130}px`
+      fmod.style.left = `${fx - FRAME_W / 2}px`
+      fmod.style.top = `${fy - FRAME_H / 2}px`
 
       lx += (mx - lx) * 0.14
       ly += (my - ly) * 0.14
@@ -96,22 +115,8 @@ export default function ProjectPreview() {
       <div id="fmodal">
         <div id="fmodal-strip">
           {PROJECTS.map((p) => (
-            <div
-              key={p.n}
-              className="fimg"
-              style={{ background: `linear-gradient(160deg, ${p.c1}, ${p.c2})` }}
-            >
-              <span
-                style={{
-                  fontFamily: 'Syne, sans-serif',
-                  fontSize: '20px',
-                  fontWeight: 800,
-                  letterSpacing: '-0.02em',
-                  color: 'rgba(245,243,238,.12)',
-                }}
-              >
-                {p.name}
-              </span>
+            <div key={p.n} className="fimg">
+              <img src={p.thumb} alt="" className="fimg-photo" />
             </div>
           ))}
         </div>

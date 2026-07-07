@@ -1,5 +1,6 @@
 import { Routes, Route, useParams } from 'react-router-dom'
 import CustomCursor from './components/customcursor'
+import Navbar from './components/navbar'
 import Preloader from './components/preloader'
 import ProjectTransitionOverlay from './components/ProjectTransitionOverlay'
 import { ProjectTransitionProvider } from './context/ProjectTransitionContext'
@@ -8,7 +9,7 @@ import ProjectCase from './pages/ProjectCase'
 
 function ProjectCaseRoute() {
   const { slug } = useParams()
-  return <ProjectCase slug={slug} />
+  return <ProjectCase key={slug} slug={slug} />
 }
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
       <Preloader />
       <CustomCursor />
       <ProjectTransitionProvider>
+        <Navbar />
         <ProjectTransitionOverlay />
         <Routes>
           <Route path="/" element={<HomePage />} />
