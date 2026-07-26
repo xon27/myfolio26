@@ -1028,6 +1028,13 @@ body.is-transitioning .curzr-arrow-pointer{
   background-color:var(--bg);
   vertical-align:top;
 }
+.case-hero-media--no-bg{
+  background-color:transparent;
+  mix-blend-mode:multiply;
+}
+.case-hero-media-wrap:has(.case-hero-media--no-bg){
+  background:transparent;
+}
 .case-hero-media--empty{
   aspect-ratio:16/10;
 }

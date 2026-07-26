@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { getNextProject, getProjectBySlug } from '../data/project'
 import { useProjectTransition } from '../context/ProjectTransitionContext'
@@ -18,7 +18,7 @@ function CaseHeroMedia({ hero, name, mediaKey }) {
     return (
       <video
         key={mediaKey}
-        className="case-hero-media case-hero-media--video"
+        className={`case-hero-media case-hero-media--video${hero.noBg ? ' case-hero-media--no-bg' : ''}`}
         autoPlay
         muted
         loop
@@ -45,14 +45,51 @@ function CaseHeroMedia({ hero, name, mediaKey }) {
   return <div className="case-hero-media case-hero-media--empty" aria-hidden="true" />
 }
 
+function scrollToTopQuick(onComplete) {
+  const startY = window.scrollY
+  if (startY <= 8) {
+    onComplete?.()
+    return
+  }
+
+  const html = document.documentElement
+  const prevBehavior = html.style.scrollBehavior
+  html.style.scrollBehavior = 'auto'
+
+  gsap.to(
+    { y: startY },
+    {
+      y: 0,
+      duration: Math.min(0.45, Math.max(0.25, startY / 4000)),
+      ease: 'power3.inOut',
+      onUpdate() {
+        window.scrollTo(0, this.targets()[0].y)
+      },
+      onComplete() {
+        html.style.scrollBehavior = prevBehavior
+        window.scrollTo(0, 0)
+        onComplete?.()
+      },
+    }
+  )
+}
+
 export default function ProjectCase({ slug }) {
   const project = getProjectBySlug(slug)
   const nextProject = getNextProject(slug)
   const pageRef = useRef(null)
+  const navigate = useNavigate()
   const { goBack } = useProjectTransition()
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const html = document.documentElement
+    const prevBehavior = html.style.scrollBehavior
+    html.style.scrollBehavior = 'auto'
     window.scrollTo(0, 0)
+    html.style.scrollBehavior = prevBehavior
+  }, [slug])
+
+  useEffect(() => {
     if (!project?.hasCaseStudy) return undefined
 
     const ctx = gsap.context(() => {
@@ -93,6 +130,21 @@ export default function ProjectCase({ slug }) {
 
     return () => ctx.revert()
   }, [project])
+
+  const handleNextCase = (event) => {
+    event.preventDefault()
+    const href = `/work/${nextProject.slug}`
+    scrollToTopQuick(() => {
+      navigate(href)
+      requestAnimationFrame(() => {
+        const html = document.documentElement
+        const prevBehavior = html.style.scrollBehavior
+        html.style.scrollBehavior = 'auto'
+        window.scrollTo(0, 0)
+        html.style.scrollBehavior = prevBehavior
+      })
+    })
+  }
 
   if (!project) return <Navigate to="/" replace />
 
@@ -224,7 +276,7 @@ export default function ProjectCase({ slug }) {
         <Link
           to={`/work/${nextProject.slug}`}
           className="case-next-link"
-          onClick={() => window.scrollTo(0, 0)}
+          onClick={handleNextCase}
         >
           {nextProject.name}
         </Link>

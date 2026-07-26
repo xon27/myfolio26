@@ -2,7 +2,8 @@ import { useRef, useEffect } from 'react'
 import gsap from 'gsap'
 import { markIntroComplete } from '../lib/scrollReveal'
 
-const GREETS = ['Musta','Hello', 'Hola', 'Bonjour', 'Hallo', 'Ciao', 'こんにちは', 'Olá', 'مرحبا']
+const GREETS = ['Musta', 'Hello', 'Hola', 'Bonjour', 'Hallo', 'Ciao', 'こんにちは', 'Olá', 'مرحبا']
+const WORD_HOLD = 0.18
 
 export default function Preloader() {
   const wordRef = useRef(null)
@@ -12,28 +13,17 @@ export default function Preloader() {
     const ctx = gsap.context(() => {
       gsap.to(barRef.current, {
         width: '100%',
-        duration: GREETS.length * 0.42,
+        duration: GREETS.length * WORD_HOLD,
         ease: 'none',
       })
 
       const tl = gsap.timeline()
 
-      GREETS.forEach((word, idx) => {
+      GREETS.forEach((word) => {
         tl.call(() => {
-          wordRef.current.textContent = word
+          if (wordRef.current) wordRef.current.textContent = word
         })
-        tl.fromTo(
-          wordRef.current,
-          { y: '55%', opacity: 0 },
-          { y: '0%', opacity: 1, duration: 0.24, ease: 'power3.out' }
-        )
-        tl.to(wordRef.current, {
-          y: '-55%',
-          opacity: 0,
-          duration: 0.2,
-          ease: 'power3.in',
-          delay: idx === GREETS.length - 1 ? 0.35 : 0.16,
-        })
+        tl.to({}, { duration: WORD_HOLD })
       })
 
       tl.call(() => {
@@ -69,7 +59,9 @@ export default function Preloader() {
 
   return (
     <div id="preloader">
-      <span id="pre-word" ref={wordRef}>Hello</span>
+      <span id="pre-word" ref={wordRef}>
+        Hello
+      </span>
       <div id="pre-bar" ref={barRef}></div>
     </div>
   )
