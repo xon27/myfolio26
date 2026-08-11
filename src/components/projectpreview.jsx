@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import gsap from 'gsap'
-import { PROJECTS } from '../data/project'
+import { FEATURED_PROJECTS } from '../data/project'
 import { getPreviewTone, preloadPreviewTones } from '../lib/previewTone'
 
 const FRAME_W = 560
@@ -11,7 +11,7 @@ function applyViewLabelTone(vlbl, tone) {
   vlbl.classList.toggle('view-lbl--on-light', tone === 'light')
 }
 
-export default function ProjectPreview() {
+export default function ProjectPreview({ projects = FEATURED_PROJECTS }) {
   useEffect(() => {
     const work = document.getElementById('work')
     const fmod = document.getElementById('fmodal')
@@ -22,7 +22,7 @@ export default function ProjectPreview() {
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     if (!canHover) return undefined
 
-    preloadPreviewTones(PROJECTS)
+    preloadPreviewTones(projects)
 
     let mx = 0
     let my = 0
@@ -36,8 +36,12 @@ export default function ProjectPreview() {
 
     const showPreview = (index) => {
       activeIndex = index
-      const project = PROJECTS[index]
+      const project = projects[index]
       fstrip.style.transform = `translate3d(0, ${-index * FRAME_H}px, 0)`
+
+      const label = vlbl.querySelector('span')
+      if (label) label.textContent = project?.liveUrl ? 'View site' : 'View'
+      vlbl.classList.toggle('view-lbl--site', Boolean(project?.liveUrl))
 
       getPreviewTone(project?.thumb, project?.hoverTone).then((tone) => {
         if (activeIndex !== index) return
@@ -80,7 +84,7 @@ export default function ProjectPreview() {
 
       activeWi = wi
       const index = Number(wi.dataset.projectIndex)
-      if (Number.isNaN(index) || index < 0 || index >= PROJECTS.length) return
+      if (Number.isNaN(index) || index < 0 || index >= projects.length) return
 
       showPreview(index)
     }
@@ -107,15 +111,16 @@ export default function ProjectPreview() {
       document.removeEventListener('mousemove', onMove)
       work.removeEventListener('mouseover', onMouseOver)
       work.removeEventListener('mouseout', onMouseOut)
+      hidePreview()
     }
-  }, [])
+  }, [projects])
 
   return (
     <>
       <div id="fmodal">
         <div id="fmodal-strip">
-          {PROJECTS.map((p) => (
-            <div key={p.n} className="fimg">
+          {projects.map((p) => (
+            <div key={p.slug} className="fimg">
               <img src={p.thumb} alt="" className="fimg-photo" />
             </div>
           ))}

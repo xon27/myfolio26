@@ -5,6 +5,7 @@ import Preloader from './components/preloader'
 import ProjectTransitionOverlay from './components/ProjectTransitionOverlay'
 import { ProjectTransitionProvider } from './context/ProjectTransitionContext'
 import HomePage from './pages/HomePage'
+import WorkPage from './pages/WorkPage'
 import ProjectCase from './pages/ProjectCase'
 
 function ProjectCaseRoute() {
@@ -22,6 +23,7 @@ export default function App() {
         <ProjectTransitionOverlay />
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/work" element={<WorkPage />} />
           <Route path="/work/:slug" element={<ProjectCaseRoute />} />
         </Routes>
       </ProjectTransitionProvider>

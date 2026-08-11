@@ -26,7 +26,7 @@ function CaseHeroMedia({ hero, name, mediaKey }) {
         poster={hero.poster}
       >
         {hero.srcWebm && <source src={hero.srcWebm} type="video/webm" />}
-        <source src={hero.src} type="video/mp4" />
+        {hero.src && <source src={hero.src} type="video/mp4" />}
       </video>
     )
   }
@@ -155,7 +155,7 @@ export default function ProjectCase({ slug }) {
           <p className="case-empty-eye">Case study</p>
           <h1>{project.name}</h1>
           <p>Full case study coming soon.</p>
-          <Link to="/#work" className="case-live" onClick={goBack}>
+          <Link to="/work" className="case-live">
             Back to work
           </Link>
         </div>
@@ -169,14 +169,7 @@ export default function ProjectCase({ slug }) {
         <button type="button" className="case-back" onClick={goBack}>
           ← Back
         </button>
-        <Link
-          to="/"
-          className="case-all-work"
-          onClick={(e) => {
-            e.preventDefault()
-            goBack()
-          }}
-        >
+        <Link to="/work" className="case-all-work">
           All work <span>{String(project.n).padStart(2, '0')}</span>
         </Link>
       </header>
@@ -188,21 +181,27 @@ export default function ProjectCase({ slug }) {
         </div>
       </section>
 
-      <section className="case-meta" data-case-reveal>
+      <section
+        className={`case-meta${project.team != null ? ' case-meta--with-team' : ' case-meta--no-team'}`}
+        data-case-reveal
+      >
         <div className="case-meta-col">
-          <h5>Role / Services</h5>
+          <h5>Role</h5>
           <ul>
             <li>{project.type}</li>
           </ul>
         </div>
-        <div className="case-meta-col">
-          <h5>Credits</h5>
-          <ul>
-            {project.credits.map((credit) => (
-              <li key={credit}>{credit}</li>
-            ))}
-          </ul>
-        </div>
+        {project.team != null && (
+          <div className="case-meta-col">
+            <h5>Team</h5>
+            <ul>
+              <li>
+                {project.team} member{project.team === 1 ? '' : 's'}
+                {project.personal ? ' (personal project)' : ''}
+              </li>
+            </ul>
+          </div>
+        )}
         <div className="case-meta-col">
           <h5>Location &amp; year</h5>
           <ul>

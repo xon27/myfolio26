@@ -153,8 +153,8 @@ export function ProjectTransitionProvider({ children }) {
 
   completeTransitionRef.current = completeTransition
 
-  const navigateToHome = useCallback(
-    ({ title = 'Home', hash = null } = {}) => {
+  const navigateAway = useCallback(
+    ({ title = 'Home', pathname = '/', hash = null } = {}) => {
       if (phase !== 'idle' && phase !== 'revealing') return
 
       const overlay = overlayRef.current
@@ -162,7 +162,7 @@ export function ProjectTransitionProvider({ children }) {
       const titleEl = titleRef.current
       const curtain = curtainRef.current
       if (!overlay || !panel || !titleEl || !curtain) {
-        navigate(hash ? { pathname: '/', hash: hash.replace('#', '') } : '/')
+        navigate(hash ? { pathname, hash: hash.replace('#', '') } : pathname)
         setPhase('idle')
         return
       }
@@ -225,12 +225,14 @@ export function ProjectTransitionProvider({ children }) {
             transformOrigin: 'center top',
             onStart: () => {
               if (hash) {
-                navigate({ pathname: '/', hash: hash.replace('#', '') })
+                navigate({ pathname, hash: hash.replace('#', '') })
               } else {
-                navigate('/')
+                navigate(pathname)
                 window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
               }
-              requestAnimationFrame(() => restoreHomeIntro())
+              if (pathname === '/') {
+                requestAnimationFrame(() => restoreHomeIntro())
+              }
             },
           },
           '-=0.06'
@@ -239,9 +241,16 @@ export function ProjectTransitionProvider({ children }) {
     [navigate, phase]
   )
 
+  const navigateToHome = useCallback(
+    ({ title = 'Home', hash = null } = {}) => {
+      navigateAway({ title, pathname: '/', hash })
+    },
+    [navigateAway]
+  )
+
   const goBack = useCallback(() => {
-    navigateToHome({ title: 'Home' })
-  }, [navigateToHome])
+    navigateAway({ title: 'Work', pathname: '/work' })
+  }, [navigateAway])
 
   return (
     <ProjectTransitionContext.Provider

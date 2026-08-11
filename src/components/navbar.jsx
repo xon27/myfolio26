@@ -6,19 +6,23 @@ import { useScrollNav } from '../hooks/useScrollNav'
 import { useProjectTransition } from '../context/ProjectTransitionContext'
 
 const LINKS = [
-  { hash: '#work', label: 'Work' },
-  { hash: '#about', label: 'About' },
-  { hash: '#contact', label: 'Contact' },
+  { to: '/work', label: 'Work', kind: 'route' },
+  { hash: '#about', label: 'About', kind: 'hash' },
+  { hash: '#contact', label: 'Contact', kind: 'hash' },
 ]
 
-function navHref(hash, isCasePage) {
-  return isCasePage ? `/${hash}` : hash
+function navHref(link, { isCasePage, isHome }) {
+  if (link.kind === 'route') return link.to
+  if (isCasePage || !isHome) return `/${link.hash}`
+  return link.hash
 }
 
 export default function Navbar() {
   const location = useLocation()
-  const isCasePage = location.pathname.startsWith('/work')
-  const { goBack, navigateToHome } = useProjectTransition()
+  const isCasePage = /^\/work\/.+/.test(location.pathname)
+  const isWorkIndex = location.pathname === '/work'
+  const isHome = location.pathname === '/'
+  const { navigateToHome } = useProjectTransition()
   const scrolled = useScrollNav()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef(null)
@@ -28,11 +32,11 @@ export default function Navbar() {
 
   useEffect(() => {
     const nav = document.getElementById('nav')
-    if (!nav || !isCasePage) return undefined
+    if (!nav || (!isCasePage && !isWorkIndex)) return undefined
 
     gsap.set(nav, { opacity: 1, y: 0 })
     return undefined
-  }, [isCasePage, location.pathname])
+  }, [isCasePage, isWorkIndex, location.pathname])
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -94,16 +98,35 @@ export default function Navbar() {
 
   const handleHomeClick = (e) => {
     closeMenu()
-    if (!isCasePage) return
-    e.preventDefault()
-    goBack()
+    if (isHome) return
+    if (isCasePage) {
+      e.preventDefault()
+      navigateToHome({ title: 'Home' })
+    }
   }
 
-  const handleCaseNavClick = (e, { hash, title }) => {
+  const handleNavClick = (e, link) => {
     closeMenu()
-    if (!isCasePage) return
-    e.preventDefault()
-    navigateToHome({ title, hash })
+
+    if (link.kind === 'route') {
+      if (isCasePage) {
+        e.preventDefault()
+        navigateToHome({ title: link.label, hash: null })
+        // After home transition, user can go to work — prefer direct route when not mid-case
+      }
+      return
+    }
+
+    if (isCasePage) {
+      e.preventDefault()
+      navigateToHome({ title: link.label, hash: link.hash })
+      return
+    }
+
+    if (!isHome) {
+      e.preventDefault()
+      navigateToHome({ title: link.label, hash: link.hash })
+    }
   }
 
   const menu = (
@@ -120,35 +143,48 @@ export default function Navbar() {
       />
       <div className="nav-menu-panel">
         <ul className="nav-links nav-links--menu">
-          {LINKS.map(({ hash, label }, index) => (
-            <li key={hash}>
-              <a
-                href={navHref(hash, isCasePage)}
-                className="nav-menu-link"
-                onClick={(e) => handleCaseNavClick(e, { hash, title: label })}
-              >
-                <span className="nav-menu-line">
-                  <span className="nav-menu-link-inner">
-                    <span className="nav-menu-num">0{index + 1}</span>
-                    <span className="nav-menu-label">{label}</span>
+          {LINKS.map((link, index) => (
+            <li key={link.label}>
+              {link.kind === 'route' ? (
+                <Link to={link.to} className="nav-menu-link" onClick={closeMenu}>
+                  <span className="nav-menu-line">
+                    <span className="nav-menu-link-inner">
+                      <span className="nav-menu-num">0{index + 1}</span>
+                      <span className="nav-menu-label">{link.label}</span>
+                    </span>
                   </span>
-                </span>
-              </a>
+                </Link>
+              ) : (
+                <a
+                  href={navHref(link, { isCasePage, isHome })}
+                  className="nav-menu-link"
+                  onClick={(e) => handleNavClick(e, link)}
+                >
+                  <span className="nav-menu-line">
+                    <span className="nav-menu-link-inner">
+                      <span className="nav-menu-num">0{index + 1}</span>
+                      <span className="nav-menu-label">{link.label}</span>
+                    </span>
+                  </span>
+                </a>
+              )}
             </li>
           ))}
         </ul>
 
         <div className="nav-menu-footer">
           <a
-            href={navHref('#contact', isCasePage)}
+            href={navHref({ kind: 'hash', hash: '#contact' }, { isCasePage, isHome })}
             className="nav-menu-cta"
-            onClick={(e) => handleCaseNavClick(e, { hash: '#contact', title: 'Contact' })}
+            onClick={(e) =>
+              handleNavClick(e, { kind: 'hash', hash: '#contact', label: 'Contact' })
+            }
           >
             <span className="nav-menu-cta-text">Let&apos;s talk</span>
             <span className="nav-menu-cta-arrow" aria-hidden="true">→</span>
           </a>
-          <a href="mailto:hello@dixoncarnacete.com" className="nav-menu-email" onClick={closeMenu}>
-            hello@dixoncarnacete.com
+          <a href="mailto:dixoncarnacete13@gmail.com" className="nav-menu-email" onClick={closeMenu}>
+            dixoncarnacete13@gmail.com
           </a>
         </div>
       </div>
@@ -156,8 +192,8 @@ export default function Navbar() {
   )
 
   const navClassName = [
-    isCasePage || scrolled ? 'scrolled' : '',
-    isCasePage ? 'nav--case' : '',
+    isCasePage || isWorkIndex || scrolled ? 'scrolled' : '',
+    isCasePage || isWorkIndex ? 'nav--case' : '',
     menuOpen ? 'nav-open' : '',
   ]
     .filter(Boolean)
@@ -166,33 +202,41 @@ export default function Navbar() {
   return (
     <>
     <nav id="nav" className={navClassName}>
-      {isCasePage ? (
-        <Link to="/" className="nav-name" onClick={handleHomeClick}>
-          Dixon<span className="nav-name-dot">.</span>
-        </Link>
-      ) : (
+      {isHome ? (
         <a href="#" className="nav-name" onClick={closeMenu}>
           Dixon<span className="nav-name-dot">.</span>
         </a>
+      ) : (
+        <Link to="/" className="nav-name" onClick={handleHomeClick}>
+          Dixon<span className="nav-name-dot">.</span>
+        </Link>
       )}
 
       <ul className="nav-links nav-links--inline">
-        {LINKS.map(({ hash, label }) => (
-          <li key={hash}>
-            <a
-              href={navHref(hash, isCasePage)}
-              onClick={(e) => handleCaseNavClick(e, { hash, title: label })}
-            >
-              {label}
-            </a>
+        {LINKS.map((link) => (
+          <li key={link.label}>
+            {link.kind === 'route' ? (
+              <Link to={link.to} onClick={closeMenu}>
+                {link.label}
+              </Link>
+            ) : (
+              <a
+                href={navHref(link, { isCasePage, isHome })}
+                onClick={(e) => handleNavClick(e, link)}
+              >
+                {link.label}
+              </a>
+            )}
           </li>
         ))}
       </ul>
 
       <a
-        href={navHref('#contact', isCasePage)}
+        href={navHref({ kind: 'hash', hash: '#contact' }, { isCasePage, isHome })}
         className="nav-cta nav-cta--desktop"
-        onClick={(e) => handleCaseNavClick(e, { hash: '#contact', title: 'Contact' })}
+        onClick={(e) =>
+          handleNavClick(e, { kind: 'hash', hash: '#contact', label: 'Contact' })
+        }
       >
         Let&apos;s talk
       </a>

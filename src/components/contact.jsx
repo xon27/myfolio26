@@ -14,8 +14,8 @@ export default function Contact() {
         <h2 className="c-head">
           <RevealText lines={HEADLINE_LINES} />
         </h2>
-        <a href="mailto:hello@dixoncarnacete.com" className="c-email">
-          <RevealText>hello@dixoncarnacete.com →</RevealText>
+        <a href="mailto:dixoncarnacete13@gmail.com" className="c-email">
+          <RevealText>dixoncarnacete13@gmail.com →</RevealText>
         </a>
       </div>
     </section>

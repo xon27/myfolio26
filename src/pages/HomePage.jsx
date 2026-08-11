@@ -8,6 +8,7 @@ import About from '../components/about'
 import Contact from '../components/contact'
 import Footer from '../components/footer'
 import ProjectPreview from '../components/projectpreview'
+import { FEATURED_PROJECTS } from '../data/project'
 import { isIntroComplete, restoreHomeIntro } from '../lib/scrollReveal'
 
 export default function HomePage() {
@@ -39,7 +40,7 @@ export default function HomePage() {
         <Contact />
       </main>
       <Footer />
-      <ProjectPreview />
+      <ProjectPreview projects={FEATURED_PROJECTS} />
     </>
   )
 }
