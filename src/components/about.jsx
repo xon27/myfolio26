@@ -74,7 +74,7 @@ export default function About() {
 
         <div className="abt-tags" data-reveal-fade>
           <span className="atag">UI / UX Design</span>
-          <span className="atag">Web Design</span>
+          <span className="atag">Web Developer</span>
           <span className="atag">Graphic Design</span>
         </div>
 

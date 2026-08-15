@@ -98,7 +98,7 @@ export default function Hero() {
       <div className="hero-role" data-reveal-intro data-reveal-group data-reveal-stagger="0.08">
         <RevealText as="span" className="hero-role-arrow" aria-hidden="true">←</RevealText>
         <RevealText as="p" className="hero-role-label">
-          Frontend Developer | Graphic Designer
+          Frontend Developer | UX/UI Designer
         </RevealText>
       </div>
 
