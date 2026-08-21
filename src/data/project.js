@@ -29,18 +29,6 @@ import iwmsMobile from '../project/IWMS 2.0/iwms-mobile.png'
 import iwmsHover from '../project/IWMS 2.0/iwms2.0.png'
 import iwmsVideo from '../project/IWMS 2.0/iwms.mp4'
 
-import jiangLaptop from '../project/Jiangnan/jiangnan-laptop.png'
-import jiangTablet from '../project/Jiangnan/jiangnan-tablet.png'
-import jiangMobile from '../project/Jiangnan/jiangnan-mobile.png'
-import jiangHover from '../project/Jiangnan/jiangnan hotpot.png'
-import jiangVideo from '../project/Jiangnan/jiangnan.webm'
-
-import olmLaptop from '../project/olm/olm-laptop.png'
-import olmTablet from '../project/olm/olm-tablet.png'
-import olmMobile from '../project/olm/olm-mobile.png'
-import olmHover from '../project/olm/olm.png'
-import olmVideo from '../project/olm/olm.webm'
-
 export const PROJECTS = [
   {
     n: '01',
@@ -189,66 +177,6 @@ export const PROJECTS = [
       'Designed workflow configuration with SLA tracking and status management.',
       'Built request template and dynamic form setup for internal teams.',
       'Shipped responsive views for approvals, support, and administration.',
-    ],
-  },
-  {
-    n: '06',
-    slug: 'jiangnan',
-    name: 'Jiangnan Hotpot',
-    loc: 'Philippines',
-    type: 'Development',
-    year: '2020',
-    c1: '#241410',
-    c2: '#140A08',
-    client: 'Jiangnan',
-    credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete', 'Shopify'],
-    tech: ['Shopify'],
-    overview:
-      'Jiangnan Hotpot is a brand-forward digital experience that captures the warmth and energy of dining out, from menu discovery to promotions and location storytelling.',
-    liveUrl: 'https://jiangnanhotpot.com/',
-    hasCaseStudy: true,
-    thumb: jiangHover,
-    hoverTone: 'dark',
-    hero: { type: 'video', srcWebm: jiangVideo, poster: jiangLaptop },
-    screens: [
-      { label: 'Desktop', device: 'laptop', src: jiangLaptop },
-      { label: 'Tablet', device: 'tablet', src: jiangTablet },
-      { label: 'Mobile', device: 'mobile', src: jiangMobile },
-    ],
-    achievements: [
-      'Designed a brand-led restaurant experience with strong food storytelling.',
-      'Built responsive pages for promotions, menus, and location highlights.',
-      'Crafted a warm visual system aligned with the dining brand.',
-    ],
-  },
-  {
-    n: '07',
-    slug: 'olm',
-    name: 'OLM',
-    loc: 'Philippines',
-    type: 'Design & Development',
-    year: '2025',
-    c1: '#14181C',
-    c2: '#0A0E12',
-    client: 'OLM',
-    credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete'],
-    tech: ['WordPress'],
-    overview:
-      'OLM International is a Philippine recruitment agency connecting Filipino workers with employers abroad. The site presents the agency’s services, destinations, and trust-focused experience for applicants and partners seeking overseas placement.',
-    liveUrl: 'https://olmintljobplacementcorp.com/',
-    hasCaseStudy: true,
-    thumb: olmHover,
-    hoverTone: 'light',
-    hero: { type: 'video', srcWebm: olmVideo, poster: olmLaptop },
-    screens: [
-      { label: 'Desktop', device: 'laptop', src: olmLaptop },
-      { label: 'Tablet', device: 'tablet', src: olmTablet },
-      { label: 'Mobile', device: 'mobile', src: olmMobile },
-    ],
-    achievements: [
-      'Designed a clean product interface with strong information hierarchy.',
-      'Built responsive layouts for desktop, tablet, and mobile.',
-      'Focused on clarity and trust through spacing and typography.',
     ],
   },
 ]
