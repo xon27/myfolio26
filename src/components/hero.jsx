@@ -97,7 +97,7 @@ export default function Hero() {
 
       <div className="hero-role" data-reveal-intro data-reveal-group data-reveal-stagger="0.08">
         <RevealText as="span" className="hero-role-arrow" aria-hidden="true">←</RevealText>
-        <RevealText as="p" className="hero-role-label" lines={['Designer', 'Developer']} />
+        <RevealText as="p" className="hero-role-label" lines={['Frontend Developer', 'UX/UI Designer']} />
       </div>
 
       <div className="hero-mobile-stack">

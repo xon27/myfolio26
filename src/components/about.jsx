@@ -76,7 +76,7 @@ export default function About() {
 
           <span className="atag">UI / UX Design</span>
 
-          <span className="atag">Web Design</span>
+          <span className="atag">Web Developer</span>
 
           <span className="atag">Interaction Design</span>
 
