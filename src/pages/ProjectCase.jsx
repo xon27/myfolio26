@@ -26,7 +26,7 @@ function CaseHeroMedia({ hero, name, mediaKey }) {
         poster={hero.poster}
       >
         {hero.srcWebm && <source src={hero.srcWebm} type="video/webm" />}
-        <source src={hero.src} type="video/mp4" />
+        {hero.src && <source src={hero.src} type="video/mp4" />}
       </video>
     )
   }
@@ -188,7 +188,10 @@ export default function ProjectCase({ slug }) {
         </div>
       </section>
 
-      <section className="case-meta" data-case-reveal>
+      <section
+        className={`case-meta${project.tech?.length ? ' case-meta--with-tech' : ''}`}
+        data-case-reveal
+      >
         <div className="case-meta-col">
           <h5>Role / Services</h5>
           <ul>
@@ -210,6 +213,16 @@ export default function ProjectCase({ slug }) {
             <li>{project.year}</li>
           </ul>
         </div>
+        {project.tech?.length > 0 && (
+          <div className="case-meta-col">
+            <h5>Tech</h5>
+            <ul>
+              {project.tech.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       {project.liveUrl && (

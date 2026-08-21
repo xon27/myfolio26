@@ -1045,6 +1045,9 @@ body.is-transitioning .curzr-arrow-pointer{
   border-bottom:1px solid var(--border);
   margin-bottom:32px;
 }
+.case-meta--with-tech{
+  grid-template-columns:repeat(4,1fr);
+}
 .case-meta-col h5{
   font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;
   color:var(--muted);margin:0 0 14px;
