@@ -17,11 +17,11 @@ import mcHover from '../project/MIS Calendar/mc.png'
 import misVideo from '../project/MIS Calendar/mis-video.mp4'
 import misVideoWebm from '../project/MIS Calendar/mis-video.webm'
 
-import frmwrkLaptop from '../project/Framework/frmwrk-laptop.png'
-import frmwrkTablet from '../project/Framework/frmwrk-tablet.png'
-import frmwrkMobile from '../project/Framework/frmwrk-mobile.png'
-import frameworkHover from '../project/Framework/framework.png'
-import frmwrkVideo from '../project/Framework/frmwk.mp4'
+import frmwrkLaptop from '../project/Framework/iam-laptop.png'
+import frmwrkTablet from '../project/Framework/iam-tablet.png'
+import frmwrkMobile from '../project/Framework/iam-mobile.png'
+import frameworkHover from '../project/Framework/iam.png'
+import frmwrkVideo from '../project/Framework/iam-mockup.webm'
 
 import iwmsLaptop from '../project/IWMS 2.0/iwms-laptop.png'
 import iwmsTablet from '../project/IWMS 2.0/iwms-tablet.png'
@@ -53,7 +53,7 @@ export const PROJECTS = [
     c2: '#0E0C18',
     client: 'Achievement Board',
     credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete'],
-    tech: ['React'],
+    tech: ['Figma (UI design)', 'React (frontend)', 'Node.js / Express (backend)', 'REST API (data)', 'PostgreSQL (database)'],
     overview:
       'Achievement Board System is a platform designed to track and manage user achievements based on their responses to a predefined set of questions. It provides a simple and user-friendly interface that enables administrators to create and manage questions, assign point values to each question, and monitor users\' progress and achievement status in real time.',
     liveUrl: null,
@@ -83,7 +83,7 @@ export const PROJECTS = [
     c2: '#0C1812',
     client: 'Food Tracker',
     credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete'],
-    tech: ['React'],
+    tech: ['Figma (UI design)', 'React (frontend)', 'Node.js / Express (backend)', 'REST API (data)', 'PostgreSQL (database)'],
     overview:
       'A daily food logging app focused on speed and clarity log meals in seconds, review macros at a glance, and browse history with a calm, distraction-free interface.',
     liveUrl: null,
@@ -113,7 +113,7 @@ export const PROJECTS = [
     c2: '#080E18',
     client: 'MIS Calendar',
     credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete'],
-    tech: ['React'],
+    tech: ['Figma (UI design)', 'React (frontend)', 'Node.js / Express (backend)', 'REST API (data)', 'PostgreSQL (database)'],
     overview:
       'MIS Calendar 2.0 is a Maintenance Scheduling System that helps organizations plan, schedule, and track maintenance activities. It enables users to manage maintenance tasks, allocate resources efficiently, and monitor progress, improving operational efficiency while reducing equipment downtime.',
     liveUrl: null,
@@ -133,23 +133,23 @@ export const PROJECTS = [
   },
   {
     n: '04',
-    slug: 'framework',
-    name: 'Framework',
+    slug: 'iam',
+    name: 'IAM',
     loc: 'Philippines',
     type: 'Design & Development',
     year: '2024',
     c1: '#1E1A28',
     c2: '#100E18',
-    client: 'Framework',
+    client: 'IAM',
     credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete'],
-    tech: ['React'],
+    tech: ['Figma (UI design)', 'React (frontend)', 'Node.js / Express (backend)', 'REST API (data)', 'PostgreSQL (database)'],
     overview:
-      'Framework System is built as a modular architecture, with distinct components that work cohesively to manage account and group data. It acts as a centralized hub for all synchronized information and provides a secure and scalable environment.',
+      'IAM system acts as the command center where admins control user identities, roles, access rights, and who belongs to which group in Microsoft Teams. It also connects to IWMS, setting whether each user can fully edit the system or is limited to restricted access only.',
     liveUrl: null,
     hasCaseStudy: true,
     thumb: frameworkHover,
     hoverTone: 'light',
-    hero: { type: 'video', src: frmwrkVideo, poster: frmwrkLaptop },
+    hero: { type: 'video', srcWebm: frmwrkVideo, poster: frmwrkLaptop },
     screens: [
       { label: 'Desktop', device: 'laptop', src: frmwrkLaptop },
       { label: 'Tablet', device: 'tablet', src: frmwrkTablet },
@@ -172,7 +172,7 @@ export const PROJECTS = [
     c2: '#080C14',
     client: 'IWMS 2.0',
     credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete'],
-    tech: ['React'],
+    tech: ['Figma (UI design)', 'React (frontend)', 'Node.js / Express (backend)', 'REST API (data)', 'PostgreSQL (database)'],
     overview:
       'Internal Workflow Management System (IWMS) is a platform for configuring request templates, approval workflows, and dynamic forms. It helps organizations streamline, automate, and manage internal business processes efficiently at scale.',
     liveUrl: null,
@@ -196,13 +196,13 @@ export const PROJECTS = [
     slug: 'jiangnan',
     name: 'Jiangnan Hotpot',
     loc: 'Philippines',
-    type: 'Development',
+    type: 'Design',
     year: '2020',
     c1: '#241410',
     c2: '#140A08',
     client: 'Jiangnan',
-    credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete', 'Shopify'],
-    tech: ['Shopify'],
+    credits: ['Design: Dixon Carnacete'],
+    tech: ['Figma (UI design)', 'Shopify (store)'],
     overview:
       'Jiangnan Hotpot is a brand-forward digital experience that captures the warmth and energy of dining out, from menu discovery to promotions and location storytelling.',
     liveUrl: 'https://jiangnanhotpot.com/',
@@ -232,7 +232,7 @@ export const PROJECTS = [
     c2: '#0A0E12',
     client: 'OLM',
     credits: ['Design: Dixon Carnacete', 'Development: Dixon Carnacete'],
-    tech: ['WordPress'],
+    tech: ['Figma (UI design)', 'WordPress (website)'],
     overview:
       'OLM International is a Philippine recruitment agency connecting Filipino workers with employers abroad. The site presents the agency’s services, destinations, and trust-focused experience for applicants and partners seeking overseas placement.',
     liveUrl: 'https://olmintljobplacementcorp.com/',

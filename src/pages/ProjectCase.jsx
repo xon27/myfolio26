@@ -198,23 +198,10 @@ export default function ProjectCase({ slug }) {
             <li>{project.type}</li>
           </ul>
         </div>
-        <div className="case-meta-col">
-          <h5>Credits</h5>
-          <ul>
-            {project.credits.map((credit) => (
-              <li key={credit}>{credit}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="case-meta-col">
-          <h5>Location &amp; year</h5>
-          <ul>
-            <li>{project.loc} ©</li>
-            <li>{project.year}</li>
-          </ul>
-        </div>
         {project.tech?.length > 0 && (
-          <div className="case-meta-col">
+          <div
+            className={`case-meta-col case-meta-col--tech${project.tech.length > 4 ? ' case-meta-col--tech-split' : ''}`}
+          >
             <h5>Tech</h5>
             <ul>
               {project.tech.map((item) => (
@@ -223,6 +210,13 @@ export default function ProjectCase({ slug }) {
             </ul>
           </div>
         )}
+        <div className="case-meta-col">
+          <h5>Location &amp; year</h5>
+          <ul>
+            <li>{project.loc} ©</li>
+            <li>{project.year}</li>
+          </ul>
+        </div>
       </section>
 
       {project.liveUrl && (

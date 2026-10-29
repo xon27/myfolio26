@@ -147,8 +147,8 @@ export default function Navbar() {
             <span className="nav-menu-cta-text">Let&apos;s talk</span>
             <span className="nav-menu-cta-arrow" aria-hidden="true">→</span>
           </a>
-          <a href="mailto:hello@dixoncarnacete.com" className="nav-menu-email" onClick={closeMenu}>
-            hello@dixoncarnacete.com
+          <a href="mailto:dixoncarnacete13@gmail.com" className="nav-menu-email" onClick={closeMenu}>
+            dixoncarnacete13@gmail.com
           </a>
         </div>
       </div>
