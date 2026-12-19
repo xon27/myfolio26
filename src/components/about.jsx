@@ -8,11 +8,11 @@ import { useRevealScope } from '../hooks/useRevealScope'
 
 const BODY_COPY = [
 
-  'Dixon Carnacete is a Frontend Developer | UX/UI Designer who enjoys turning ideas into responsive and interactive web experiences. With a background in graphic design, he bridges creativity and development to build clean, user-friendly interfaces that prioritize performance, usability, and thoughtful design.',
+  "I'm a Web Developer passionate about building modern, responsive, and user-friendly websites. I turn ideas into functional digital experiences through clean, maintainable code and thoughtful design.",
 
-  'From motion-rich interfaces to clean design systems, I bridge visual storytelling and front-end execution — so ideas don\'t just look good, they feel alive.',
+  'From planning layouts to developing complete web applications, I focus on creating interfaces that are intuitive, perform smoothly, and adapt seamlessly across different devices.',
 
-  'Continuously exploring modern web technologies and interaction design to create engaging, responsive, and user-friendly digital experiences.',
+  'I continuously explore modern web technologies and development practices to sharpen my skills, solve problems efficiently, and build reliable solutions that deliver real value.',
 
 ]
 
@@ -74,8 +74,9 @@ export default function About() {
 
         <div className="abt-tags" data-reveal-fade>
 
-          <span className="atag">UX/UI Designer</span>
-          <span className="atag">Web Developer</span>
+          <span className="atag">React</span>
+          <span className="atag">Front-End</span>
+          <span className="atag">Responsive Web</span>
 
         </div>
 

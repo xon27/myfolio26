@@ -18,7 +18,7 @@ export default function Marquee() {
         { x: 0 },
         {
           x: '-50%',
-          duration: 24,
+          duration: 32,
           ease: 'none',
           repeat: -1,
           immediateRender: true,
@@ -29,6 +29,7 @@ export default function Marquee() {
       loop.play()
 
       let scale = 1
+      let scaleTween
 
       ScrollTrigger.create({
         trigger: document.documentElement,
@@ -38,7 +39,12 @@ export default function Marquee() {
           const nextScale = self.direction === 1 ? -1 : 1
           if (nextScale === scale) return
           scale = nextScale
-          loop.timeScale(nextScale)
+          scaleTween?.kill()
+          scaleTween = gsap.to(loop, {
+            timeScale: nextScale,
+            duration: 0.7,
+            ease: 'power2.out',
+          })
         },
       })
     })

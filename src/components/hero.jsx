@@ -97,9 +97,11 @@ export default function Hero() {
 
       <div className="hero-role" data-reveal-intro data-reveal-group data-reveal-stagger="0.08">
         <RevealText as="span" className="hero-role-arrow" aria-hidden="true">←</RevealText>
-        <RevealText as="p" className="hero-role-label">
-          Frontend Developer | UX/UI Designer
-        </RevealText>
+        <RevealText
+          as="p"
+          className="hero-role-label"
+          lines={['Web', 'Developer']}
+        />
       </div>
 
       <div className="hero-mobile-stack">
@@ -107,16 +109,15 @@ export default function Hero() {
           <h1 id="hero-title">
             <RevealText
               lines={[
-                'Good design earns attention.',
-                'Great user experience earns trust.',
+                'I build responsive websites',
+                'with clean code you can trust.',
               ]}
             />
           </h1>
 
           <div className="hero-bottom">
             <RevealText as="p" className="hero-sub">
-              Tailor-made web experiences crafted with clean code, thoughtful
-              interactions, and modern design.
+              I stay with it from the first screen until the site is up.
             </RevealText>
             <div className="hero-scroll">
               <RevealText>Scroll</RevealText>

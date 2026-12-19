@@ -28,7 +28,7 @@ export default function Work() {
         {PROJECTS.map((p, index) => (
           <li key={p.n} className="wi-wrap" data-reveal-fade>
             <a
-              href={`/work/${p.slug}`}
+              href={`${import.meta.env.BASE_URL}work/${p.slug}`}
               className="wi"
               data-project-index={index}
               onClick={(event) => handleProjectClick(event, p)}
