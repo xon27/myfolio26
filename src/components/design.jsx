@@ -12,9 +12,11 @@ export default function Design() {
   const viewportRef = useRef(null)
   const trackRef = useRef(null)
   const controlRef = useRef(null)
-  const dragRef = useRef({ swiped: false })
+  const dragRef = useRef({ swiped: false, openedByPointer: false })
+  const openRef = useRef(null)
   const [active, setActive] = useState(null)
   useRevealScope(sectionRef)
+  openRef.current = (index) => setActive(index)
 
   useEffect(() => {
     const section = sectionRef.current
@@ -40,6 +42,7 @@ export default function Design() {
     let speedTween = null
     let coasting = false
     let idleAt = 0
+    let pressedCard = null
 
     const half = () => track.scrollWidth / 2
     const baseSpeed = () => half() / LOOP_SECONDS
@@ -108,9 +111,10 @@ export default function Design() {
       velocity = 0
       dragging = false
       dragRef.current.swiped = false
+      dragRef.current.openedByPointer = false
+      pressedCard = event.target instanceof Element ? event.target.closest('.design-card') : null
       speedTween?.kill()
       noteActivity()
-      viewport.setPointerCapture(event.pointerId)
     }
 
     const onPointerMove = (event) => {
@@ -118,15 +122,18 @@ export default function Design() {
       const dx = event.clientX - startX
       const dy = event.clientY - startY
       if (!dragging) {
-        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return
         if (Math.abs(dy) > Math.abs(dx)) {
           pointerId = null
+          pressedCard = null
           return
         }
         dragging = true
+        pressedCard = null
         coasting = true
         dragRef.current.swiped = true
         noteActivity()
+        viewport.setPointerCapture(event.pointerId)
       }
       event.preventDefault()
       const now = performance.now()
@@ -141,11 +148,31 @@ export default function Design() {
     const onPointerUp = (event) => {
       if (pointerId !== event.pointerId) return
       pointerId = null
+      const card = pressedCard
+      pressedCard = null
+      if (dragging) {
+        dragging = false
+        noteActivity()
+        const flick = gsap.utils.clamp(-baseSpeed() * 8, baseSpeed() * 8, -velocity * 1000)
+        settle(Math.abs(flick) > baseSpeed() * 1.35 ? flick : baseSpeed())
+        return
+      }
+      if (!card || !viewport.contains(card)) return
+      const index = Number(card.dataset.designIndex)
+      if (Number.isNaN(index)) return
+      dragRef.current.openedByPointer = true
+      noteActivity()
+      openRef.current?.(index)
+    }
+
+    const onPointerCancel = (event) => {
+      if (pointerId !== event.pointerId) return
+      pointerId = null
+      pressedCard = null
       if (!dragging) return
       dragging = false
       noteActivity()
-      const flick = gsap.utils.clamp(-baseSpeed() * 8, baseSpeed() * 8, -velocity * 1000)
-      settle(Math.abs(flick) > baseSpeed() * 1.35 ? flick : baseSpeed())
+      settle(baseSpeed())
     }
 
     const onWheel = (event) => {
@@ -163,7 +190,7 @@ export default function Design() {
     viewport.addEventListener('pointerdown', onPointerDown)
     viewport.addEventListener('pointermove', onPointerMove, { passive: false })
     viewport.addEventListener('pointerup', onPointerUp)
-    viewport.addEventListener('pointercancel', onPointerUp)
+    viewport.addEventListener('pointercancel', onPointerCancel)
     viewport.addEventListener('wheel', onWheel, { passive: false })
     window.addEventListener('resize', onResize)
 
@@ -186,7 +213,7 @@ export default function Design() {
       viewport.removeEventListener('pointerdown', onPointerDown)
       viewport.removeEventListener('pointermove', onPointerMove)
       viewport.removeEventListener('pointerup', onPointerUp)
-      viewport.removeEventListener('pointercancel', onPointerUp)
+      viewport.removeEventListener('pointercancel', onPointerCancel)
       viewport.removeEventListener('wheel', onWheel)
       window.removeEventListener('resize', onResize)
       controlRef.current = null
@@ -251,9 +278,14 @@ export default function Design() {
                   key={`${item.title}-${duplicate ? 'loop' : 'main'}`}
                   type="button"
                   className="design-card"
+                  data-design-index={index}
                   tabIndex={duplicate ? -1 : 0}
                   aria-hidden={duplicate}
                   onClick={() => {
+                    if (dragRef.current.openedByPointer) {
+                      dragRef.current.openedByPointer = false
+                      return
+                    }
                     if (dragRef.current.swiped) {
                       dragRef.current.swiped = false
                       return
