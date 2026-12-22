@@ -100,7 +100,7 @@ export default function Hero() {
         <RevealText
           as="p"
           className="hero-role-label"
-          lines={['Web', 'Developer']}
+          lines={['Web Developer /', 'Graphic Designer']}
         />
       </div>
 
@@ -110,14 +110,14 @@ export default function Hero() {
             <RevealText
               lines={[
                 'I build responsive websites',
-                'with clean code you can trust.',
+                'and design campaign graphics.',
               ]}
             />
           </h1>
 
           <div className="hero-bottom">
             <RevealText as="p" className="hero-sub">
-              I stay with it from the first screen until the site is up.
+              I design the posts and layouts, then stay with the site until it is up.
             </RevealText>
             <div className="hero-scroll">
               <RevealText>Scroll</RevealText>

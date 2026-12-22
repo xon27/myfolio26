@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Hero from '../components/hero'
 import Marquee from '../components/marquee'
 import Work from '../components/work'
+import Design from '../components/design'
 import About from '../components/about'
 import Contact from '../components/contact'
 import Footer from '../components/footer'
@@ -35,6 +36,7 @@ export default function HomePage() {
         <Hero />
         <Marquee />
         <Work />
+        <Design />
         <About />
         <Contact />
       </main>

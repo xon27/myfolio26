@@ -7,13 +7,9 @@ import { useRevealScope } from '../hooks/useRevealScope'
 
 
 const BODY_COPY = [
-
-  "I'm a Web Developer passionate about building modern, responsive, and user-friendly websites. I turn ideas into functional digital experiences through clean, maintainable code and thoughtful design.",
-
-  'From planning layouts to developing complete web applications, I focus on creating interfaces that are intuitive, perform smoothly, and adapt seamlessly across different devices.',
-
-  'I continuously explore modern web technologies and development practices to sharpen my skills, solve problems efficiently, and build reliable solutions that deliver real value.',
-
+  "I'm a web developer and graphic designer. I build websites that work on different screen sizes, and I also make social posts and campaign graphics.",
+  "I've been doing design work for restaurants since 2020, including Jiangnan Hotpot. Most of those pieces are announcements, promos, and menu posts.",
+  'When I work on a site, I handle the layout and the build. I check it on desktop, tablet, and phone before I call it done.',
 ]
 
 
@@ -44,9 +40,9 @@ export default function About() {
 
             lines={[
 
-              'Creating fast, responsive, and',
+              'Websites I build, and',
 
-              'accessible web applications.',
+              'graphics I design.',
 
             ]}
 
@@ -77,6 +73,7 @@ export default function About() {
           <span className="atag">React</span>
           <span className="atag">Front-End</span>
           <span className="atag">Responsive Web</span>
+          <span className="atag">Graphic Design</span>
 
         </div>
 

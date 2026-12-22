@@ -7,6 +7,7 @@ import { useProjectTransition } from '../context/ProjectTransitionContext'
 
 const LINKS = [
   { hash: '#work', label: 'Work' },
+  { hash: '#design', label: 'Design' },
   { hash: '#about', label: 'About' },
   { hash: '#contact', label: 'Contact' },
 ]

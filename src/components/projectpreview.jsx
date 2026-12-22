@@ -44,19 +44,49 @@ export default function ProjectPreview() {
         applyViewLabelTone(vlbl, tone)
       })
 
+      gsap.killTweensOf([fmod, vlbl])
       gsap.to(fmod, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' })
       gsap.to(vlbl, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' })
     }
 
     const hidePreview = () => {
+      if (activeIndex < 0 && !activeWi) return
       activeIndex = -1
+      activeWi = null
+      gsap.killTweensOf([fmod, vlbl])
       gsap.to(fmod, { opacity: 0, scale: 0.9, duration: 0.3, ease: 'power3.in' })
       gsap.to(vlbl, { opacity: 0, scale: 0, duration: 0.28, ease: 'power3.in' })
+    }
+
+    const projectUnderPointer = () => {
+      const under = document.elementFromPoint(mx, my)
+      if (!(under instanceof Element)) return null
+      const wi = under.closest('.wi')
+      if (!wi || !work.contains(wi)) return null
+      return wi
+    }
+
+    const syncPreview = () => {
+      const wi = projectUnderPointer()
+      if (!wi) {
+        hidePreview()
+        return
+      }
+      if (wi === activeWi) return
+
+      activeWi = wi
+      const index = Number(wi.dataset.projectIndex)
+      if (Number.isNaN(index) || index < 0 || index >= PROJECTS.length) {
+        hidePreview()
+        return
+      }
+      showPreview(index)
     }
 
     const onMove = (e) => {
       mx = e.clientX
       my = e.clientY
+      syncPreview()
     }
 
     const lerpModal = () => {
@@ -74,39 +104,35 @@ export default function ProjectPreview() {
     }
 
     const onMouseOver = (e) => {
-      const wi = e.target.closest('.wi')
-      if (!wi || !work.contains(wi)) return
-      if (wi === activeWi) return
-
-      activeWi = wi
-      const index = Number(wi.dataset.projectIndex)
-      if (Number.isNaN(index) || index < 0 || index >= PROJECTS.length) return
-
-      showPreview(index)
+      mx = e.clientX
+      my = e.clientY
+      syncPreview()
     }
 
-    const onMouseOut = (e) => {
-      const wi = e.target.closest('.wi')
-      if (!wi || !work.contains(wi)) return
+    const onScroll = () => {
+      if (activeIndex < 0) return
+      syncPreview()
+    }
 
-      const next = e.relatedTarget
-      if (next instanceof Node && wi.contains(next)) return
-      if (next instanceof Element && next.closest('.wi')) return
-
-      activeWi = null
+    const onLeaveWindow = (e) => {
+      if (e.relatedTarget) return
       hidePreview()
     }
 
     document.addEventListener('mousemove', onMove, { passive: true })
+    document.addEventListener('mouseout', onLeaveWindow)
     work.addEventListener('mouseover', onMouseOver)
-    work.addEventListener('mouseout', onMouseOut)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('blur', hidePreview)
     rafId = requestAnimationFrame(lerpModal)
 
     return () => {
       cancelAnimationFrame(rafId)
       document.removeEventListener('mousemove', onMove)
+      document.removeEventListener('mouseout', onLeaveWindow)
       work.removeEventListener('mouseover', onMouseOver)
-      work.removeEventListener('mouseout', onMouseOut)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('blur', hidePreview)
     }
   }, [])
 
